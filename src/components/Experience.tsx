@@ -6,9 +6,11 @@ export function Experience() {
     <section id="experience" aria-labelledby="experience-heading" className="px-6 py-12 md:py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Experience</p>
-          <h2 id="experience-heading" className="mt-3 font-serif text-4xl tracking-tight md:text-5xl">
-            Seven years in product
+          <h2
+            id="experience-heading"
+            className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase"
+          >
+            Experience
           </h2>
         </Reveal>
         <div className="mt-8 border-b border-line">
@@ -25,18 +27,8 @@ export function Experience() {
                       className="h-8 w-auto max-w-[10rem] object-contain"
                     />
                   </div>
-                  <p className="mt-2 text-sm text-accent">
-                    {role.role}
-                    {role.page ? (
-                      <>
-                        {" "}
-                        <a href={role.page.href} className="underline">
-                          {role.page.label}
-                        </a>
-                      </>
-                    ) : null}
-                  </p>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">{role.context}</p>
+                  <p className="mt-2 text-sm text-accent">{role.role}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-mute">{role.context}</p>
                   <ul className="mt-6 space-y-3">
                     {role.bullets.map((bullet) => (
                       <li

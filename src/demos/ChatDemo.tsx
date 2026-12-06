@@ -1,86 +1,134 @@
 import { motion, useInView } from "framer-motion"
-import { useRef, type ReactNode } from "react"
+import { ArrowUp, MoreVertical, RotateCcw, X } from "lucide-react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { usePrefersReducedMotion } from "../usePrefersReducedMotion.ts"
 import { DemoShell } from "./DemoShell.tsx"
 import { useDemoStep } from "./useDemoStep.ts"
 
-const statuses = ["Listening", "Question", "Answer", "Details", "Lead captured"]
+const statuses = ["Greeting", "Question", "Answer", "Details", "Lead sent"]
 
 export function ChatDemo() {
   const shellRef = useRef<HTMLDivElement>(null)
+  const messagesRef = useRef<HTMLDivElement>(null)
   const inView = useInView(shellRef, { amount: 0.35 })
   const reduced = usePrefersReducedMotion()
   const step = useDemoStep(4, inView, reduced)
 
+  useEffect(() => {
+    const messages = messagesRef.current
+    if (!messages) return
+    messages.scrollTop = messages.scrollHeight
+  }, [step])
+
   return (
-    <DemoShell shellRef={shellRef} label="Mya Chat" status={statuses[step] ?? "Listening"}>
-      <div className="flex min-h-[328px] flex-col gap-3">
-        {step < 1 ? (
-          <p className="text-sm text-mute">Ask about hours, services, or a visit.</p>
-        ) : null}
-        {step >= 1 ? (
-          <Bubble from="visitor" reduced={reduced}>
-            Can I book a new-patient consultation?
-          </Bubble>
-        ) : null}
-        {step >= 2 ? (
-          <Bubble from="assistant" reduced={reduced}>
-            Weekday mornings are open. I can send your details to the practice.
-          </Bubble>
-        ) : null}
-        {step >= 3 ? (
-          <Bubble from="visitor" reduced={reduced}>
-            Alex Rivera, alex@email.com
-          </Bubble>
-        ) : null}
-        {step >= 4 ? <LeadCard reduced={reduced} /> : null}
+    <DemoShell shellRef={shellRef} label="Mya Chat" status={statuses[step] ?? "Greeting"}>
+      <div className="flex h-[420px] flex-col overflow-hidden rounded-xl border border-stage-line">
+        <div className="flex items-center justify-between bg-[#34373B] px-3 py-2.5 text-white">
+          <div>
+            <p className="text-sm font-medium leading-none">Mya</p>
+            <p className="mt-1 text-[11px] text-white/70">AI Assistant</p>
+          </div>
+          <div className="flex items-center gap-2 text-white/80">
+            <RotateCcw size={14} strokeWidth={1.75} />
+            <MoreVertical size={14} strokeWidth={1.75} />
+            <X size={16} strokeWidth={1.75} />
+          </div>
+        </div>
+
+        <div ref={messagesRef} className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto bg-white px-3 py-3">
+          <p className="text-[11px] leading-snug text-[#5c6570]">
+            This chat is provided by MyAdvice. Messages are recorded.
+          </p>
+
+          <Bot reduced={reduced}>
+            Hi. I can answer questions about this practice. What would you like to know?
+          </Bot>
+
+          {step >= 1 ? (
+            <Visitor reduced={reduced} sent={step < 3}>
+              Can I book a new-patient consultation?
+            </Visitor>
+          ) : null}
+
+          {step >= 2 ? (
+            <Bot reduced={reduced}>
+              Yes. Weekday mornings are open. I can send your name, email, and phone to the practice
+              so they can follow up.
+            </Bot>
+          ) : null}
+
+          {step >= 3 ? (
+            <Visitor reduced={reduced} sent>
+              Alex Rivera · alex@email.com · 555-0148
+            </Visitor>
+          ) : null}
+
+          {step >= 4 ? (
+            <>
+              <Bot reduced={reduced}>Thanks, Alex. I sent this to the practice.</Bot>
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-auto rounded-lg border border-[#009CDE]/30 bg-[#009CDE]/10 px-3 py-2"
+              >
+                <p className="text-[10px] font-medium tracking-[0.14em] text-[#0077ab] uppercase">
+                  Lead sent to CRM
+                </p>
+                <p className="mt-1 text-xs text-[#082359]">Alex Rivera · New-patient consultation</p>
+              </motion.div>
+            </>
+          ) : null}
+        </div>
+
+        <div className="flex items-center gap-2 border-t border-[#e6e8eb] bg-white px-3 py-2">
+          <p className="flex-1 text-xs text-[#98a0a8]">Message...</p>
+          <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#34373B] text-white">
+            <ArrowUp size={13} strokeWidth={2} />
+          </span>
+        </div>
       </div>
     </DemoShell>
   )
 }
 
-function Bubble({
-  from,
-  reduced,
-  children,
-}: {
-  from: "visitor" | "assistant"
-  reduced: boolean
-  children: ReactNode
-}) {
-  const visitor = from === "visitor"
+function Bot({ reduced, children }: { reduced: boolean; children: ReactNode }) {
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y: 10 }}
+      initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className={visitor ? "flex justify-end" : "flex justify-start"}
+      className="flex items-end gap-2"
     >
-      <p
-        className={
-          visitor
-            ? "max-w-[85%] rounded-2xl rounded-br-md bg-paper px-3.5 py-2.5 text-sm leading-snug text-ink"
-            : "max-w-[85%] rounded-2xl rounded-bl-md border border-stage-line bg-stage-surface px-3.5 py-2.5 text-sm leading-snug text-stage-text"
-        }
-      >
+      <span className="mb-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#34373B] text-[9px] font-medium text-white">
+        M
+      </span>
+      <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#f3f5f7] px-3 py-2 text-xs leading-snug text-[#082359]">
         {children}
       </p>
     </motion.div>
   )
 }
 
-function LeadCard({ reduced }: { reduced: boolean }) {
+function Visitor({
+  reduced,
+  sent,
+  children,
+}: {
+  reduced: boolean
+  sent?: boolean
+  children: ReactNode
+}) {
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y: 12 }}
+      initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="mt-auto rounded-2xl border border-glow/40 bg-glow/10 p-4"
+      transition={{ duration: 0.35 }}
+      className="flex flex-col items-end"
     >
-      <p className="text-[11px] tracking-[0.16em] text-glow uppercase">CRM lead</p>
-      <p className="mt-2 font-serif text-2xl text-stage-text">Alex Rivera</p>
-      <p className="mt-1 text-sm text-stage-muted">New-patient consultation</p>
-      <p className="mt-3 text-xs text-stage-text">Captured from the conversation</p>
+      <p className="max-w-[85%] rounded-2xl rounded-br-md bg-[#082359] px-3 py-2 text-xs leading-snug text-white">
+        {children}
+      </p>
+      {sent ? <p className="mt-1 text-[10px] text-[#98a0a8]">Sent</p> : null}
     </motion.div>
   )
 }

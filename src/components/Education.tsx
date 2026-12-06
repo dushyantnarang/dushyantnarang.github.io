@@ -13,11 +13,18 @@ export function Education() {
         <div className="mt-8 border-b border-line">
           {education.map((item) => (
             <Reveal key={item.school}>
-              <article className="grid gap-3 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:items-baseline md:gap-12">
+              <article className="grid gap-3 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:items-center md:gap-12">
                 <p className="text-sm text-mute">{item.period}</p>
-                <div>
-                  <h3 className="font-serif text-2xl tracking-tight md:text-3xl">{item.school}</h3>
-                  <p className="mt-2 text-sm text-mute">{item.credential}</p>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-serif text-2xl tracking-tight md:text-3xl">{item.school}</h3>
+                    <p className="mt-2 text-sm text-mute">{item.credential}</p>
+                  </div>
+                  <img
+                    src={`${import.meta.env.BASE_URL}logos/${item.logo}`}
+                    alt=""
+                    className="h-14 w-auto max-w-[14rem] object-contain"
+                  />
                 </div>
               </article>
             </Reveal>
