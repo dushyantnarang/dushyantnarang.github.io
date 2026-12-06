@@ -5,7 +5,7 @@ export function ContactPage() {
   return (
     <>
       <Nav />
-      <main className="pt-12">
+      <main>
         <Contact />
       </main>
     </>

@@ -23,7 +23,7 @@ export function Resume() {
   return (
     <>
       <Nav />
-      <main className="px-6 pt-24 pb-16 md:pt-28">
+      <main className="px-6 pt-28 pb-16">
         <div className="mx-auto max-w-6xl">
         <header>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Resume</p>

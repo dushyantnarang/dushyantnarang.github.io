@@ -11,7 +11,7 @@ const demos: Record<DemoKind, () => ReactElement> = {
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="px-6 pt-24 pb-12 md:pt-28">
+    <section id="work" aria-labelledby="work-heading" className="px-6 pt-28 pb-16">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Work</p>

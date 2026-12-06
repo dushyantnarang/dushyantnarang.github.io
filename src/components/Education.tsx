@@ -14,17 +14,17 @@ export function Education() {
             <Reveal key={item.school}>
               <article className="border-t border-line py-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-serif text-2xl tracking-tight md:text-3xl">{item.school}</h3>
-                    <p className="mt-2 text-sm text-mute">{item.credential}</p>
-                    <p className="mt-1 text-sm text-mute">{item.period}</p>
-                  </div>
+                  <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{item.school}</h3>
                   <img
                     src={`${import.meta.env.BASE_URL}logos/${item.logo}`}
                     alt=""
-                    className="h-14 w-auto max-w-[14rem] object-contain"
+                    className="h-8 w-auto max-w-[10rem] object-contain"
                   />
                 </div>
+                <p className="mt-2 text-sm text-accent">
+                  {item.credential}
+                  <span className="text-mute"> · {item.period}</span>
+                </p>
               </article>
             </Reveal>
           ))}
