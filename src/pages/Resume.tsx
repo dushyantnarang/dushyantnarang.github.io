@@ -23,8 +23,9 @@ export function Resume() {
   return (
     <>
       <Nav />
-      <main>
-        <header className="mx-auto max-w-6xl px-6 pt-24">
+      <main className="px-6 pt-24 pb-16 md:pt-28">
+        <div className="mx-auto max-w-6xl">
+        <header>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Resume</p>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
             <h1 className="font-serif text-5xl tracking-tight text-ink md:text-6xl">{profile.name}</h1>
@@ -64,6 +65,7 @@ export function Resume() {
         </header>
         <Experience />
         <Education />
+        </div>
       </main>
     </>
   )

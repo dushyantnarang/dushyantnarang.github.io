@@ -3,8 +3,7 @@ import { Reveal } from "./Reveal.tsx"
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="px-6 py-12 md:py-14">
-      <div className="mx-auto max-w-6xl">
+    <section id="experience" aria-labelledby="experience-heading" className="mt-12">
         <Reveal>
           <h2
             id="experience-heading"
@@ -13,7 +12,7 @@ export function Experience() {
             Experience
           </h2>
         </Reveal>
-        <div className="mt-8 border-b border-line">
+        <div className="mt-6 border-b border-line">
           {experience.map((role) => (
             <Reveal key={role.company}>
               <article className="grid gap-4 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:gap-10">
@@ -45,7 +44,6 @@ export function Experience() {
             </Reveal>
           ))}
         </div>
-      </div>
     </section>
   )
 }

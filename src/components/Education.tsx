@@ -3,17 +3,19 @@ import { Reveal } from "./Reveal.tsx"
 
 export function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="px-6 py-12 md:py-14">
-      <div className="mx-auto max-w-6xl">
+    <section id="education" aria-labelledby="education-heading" className="mt-12">
         <Reveal>
-          <h2 id="education-heading" className="font-serif text-4xl tracking-tight md:text-5xl">
+          <h2
+            id="education-heading"
+            className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase"
+          >
             Education
           </h2>
         </Reveal>
-        <div className="mt-8 border-b border-line">
+        <div className="mt-6 border-b border-line">
           {education.map((item) => (
             <Reveal key={item.school}>
-              <article className="grid gap-3 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:items-center md:gap-12">
+              <article className="grid gap-4 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:items-center md:gap-10">
                 <p className="text-sm text-mute">{item.period}</p>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -30,7 +32,6 @@ export function Education() {
             </Reveal>
           ))}
         </div>
-      </div>
     </section>
   )
 }
