@@ -5,30 +5,28 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading" className="mt-12">
         <Reveal>
-          <h2
-            id="experience-heading"
-            className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase"
-          >
+          <h2 id="experience-heading" className="font-serif text-2xl tracking-tight text-ink md:text-3xl">
             Experience
           </h2>
         </Reveal>
         <div className="mt-6 border-b border-line">
           {experience.map((role) => (
             <Reveal key={role.company}>
-              <article className="grid gap-4 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:gap-10">
-                <p className="text-sm text-mute">{role.period}</p>
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{role.company}</h3>
-                    <img
-                      src={`${import.meta.env.BASE_URL}logos/${role.logo}`}
-                      alt=""
-                      className="h-8 w-auto max-w-[10rem] object-contain"
-                    />
-                  </div>
-                  <p className="mt-2 text-sm text-accent">{role.role}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-mute">{role.context}</p>
-                  <ul className="mt-6 space-y-3">
+              <article className="border-t border-line py-8">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{role.company}</h3>
+                  <img
+                    src={`${import.meta.env.BASE_URL}logos/${role.logo}`}
+                    alt=""
+                    className="h-8 w-auto max-w-[10rem] object-contain"
+                  />
+                </div>
+                <p className="mt-2 text-sm text-accent">
+                  {role.role}
+                  <span className="text-mute"> · {role.period}</span>
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-mute">{role.context}</p>
+                <ul className="mt-6 space-y-3">
                     {role.bullets.map((bullet) => (
                       <li
                         key={bullet}
@@ -38,8 +36,7 @@ export function Experience() {
                         <span>{bullet}</span>
                       </li>
                     ))}
-                  </ul>
-                </div>
+                </ul>
               </article>
             </Reveal>
           ))}
