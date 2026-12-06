@@ -19,15 +19,15 @@ export function Nav() {
   const close = () => setOpen(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Skip to work
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#top" onClick={close} className="font-serif text-lg text-paper">
+        <a href="#top" onClick={close} className="font-serif text-lg text-ink">
           {profile.name}
         </a>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -37,7 +37,7 @@ export function Nav() {
               href={item.href}
               aria-current={active === item.id ? "true" : undefined}
               className={`text-sm tracking-wide ${
-                active === item.id ? "text-paper" : "text-mute hover:text-paper"
+                active === item.id ? "text-ink" : "text-mute hover:text-ink"
               }`}
             >
               {item.label}
@@ -49,7 +49,7 @@ export function Nav() {
         </nav>
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-full border border-line text-paper md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-full border border-line text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -71,7 +71,7 @@ export function Nav() {
               onClick={close}
               aria-current={active === item.id ? "true" : undefined}
               className={`block py-3 text-base ${
-                active === item.id ? "text-paper" : "text-mute"
+                active === item.id ? "text-ink" : "text-mute"
               }`}
             >
               {item.label}

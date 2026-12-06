@@ -17,8 +17,8 @@ export function CopilotDemo() {
   return (
     <DemoShell shellRef={shellRef} label="Ask Mya" status={statuses[step] ?? "Ready"}>
       <div className="flex min-h-[328px] flex-col gap-3">
-        <div className="flex items-center rounded-full border border-line bg-surface px-4 py-3">
-          <p className="text-sm text-paper">
+        <div className="flex items-center rounded-full border border-stage-line bg-stage-surface px-4 py-3">
+          <p className="text-sm text-stage-text">
             {step >= 1 ? "Which leads still need a reply?" : "Ask about leads, reviews, or the product"}
           </p>
         </div>
@@ -37,13 +37,13 @@ export function CopilotDemo() {
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="mt-auto rounded-2xl border border-accent/40 bg-accent/10 p-4"
+            className="mt-auto rounded-2xl border border-glow/40 bg-glow/10 p-4"
           >
-            <p className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-accent uppercase">
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-glow uppercase">
               <Ticket size={14} strokeWidth={1.5} />
               Before anything is sent
             </p>
-            <p className="mt-2 text-sm leading-snug text-paper">
+            <p className="mt-2 text-sm leading-snug text-stage-text">
               Create a support ticket with this lead context?
             </p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-xs font-medium text-ink">
@@ -73,13 +73,13 @@ function Beat({
       initial={reduced ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="rounded-2xl border border-line bg-surface px-4 py-3"
+      className="rounded-2xl border border-stage-line bg-stage-surface px-4 py-3"
     >
-      <p className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-mute uppercase">
+      <p className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-stage-muted uppercase">
         {icon}
         {label}
       </p>
-      <p className="mt-2 text-sm leading-snug text-paper">{children}</p>
+      <p className="mt-2 text-sm leading-snug text-stage-text">{children}</p>
     </motion.div>
   )
 }

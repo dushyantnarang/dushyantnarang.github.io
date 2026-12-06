@@ -37,26 +37,26 @@ export function WorkflowDemo() {
                   transition={{ duration: 0.35 }}
                   className={`rounded-2xl border px-4 py-3 ${
                     state === "active"
-                      ? "border-accent bg-accent/10"
-                      : "border-line bg-surface"
+                      ? "border-glow bg-glow/10"
+                      : "border-stage-line bg-stage-surface"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[11px] tracking-[0.16em] text-accent uppercase">{node.title}</p>
-                    {state === "done" ? <Check size={14} strokeWidth={1.75} className="text-accent" /> : null}
+                    <p className="text-[11px] tracking-[0.16em] text-glow uppercase">{node.title}</p>
+                    {state === "done" ? <Check size={14} strokeWidth={1.75} className="text-glow" /> : null}
                   </div>
-                  <p className="mt-1 text-sm text-paper">{node.detail}</p>
+                  <p className="mt-1 text-sm text-stage-text">{node.detail}</p>
                 </motion.div>
                 {index < nodes.length - 1 ? (
                   <span
-                    className={`ml-6 block h-3 w-px ${step > index + 1 ? "bg-accent" : "bg-line"}`}
+                    className={`ml-6 block h-3 w-px ${step > index + 1 ? "bg-glow" : "bg-stage-line"}`}
                   />
                 ) : null}
               </li>
             )
           })}
         </ol>
-        <p className="text-xs tracking-wide text-mute uppercase">
+        <p className="text-xs tracking-wide text-stage-muted uppercase">
           {step >= 4 ? "Runs without staff in the loop" : "Waiting for the next event"}
         </p>
       </div>

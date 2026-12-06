@@ -31,7 +31,7 @@ export function Contact() {
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 text-sm text-paper transition hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 text-sm text-ink transition hover:border-accent hover:text-accent"
             >
               <Mail size={16} strokeWidth={1.5} />
               {profile.email}
@@ -42,7 +42,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="LinkedIn profile, opens in a new tab"
-              className="inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 text-sm text-paper transition hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 text-sm text-ink transition hover:border-accent hover:text-accent"
             >
               <LinkedInMark />
               {profile.linkedinLabel}

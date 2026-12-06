@@ -15,7 +15,7 @@ export function DemoShell({
     <div
       ref={shellRef}
       aria-hidden="true"
-      className="rounded-3xl border border-line bg-surface p-3 shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+      className="rounded-3xl border border-line bg-surface p-3 shadow-[0_24px_60px_rgba(28,25,21,0.08)]"
     >
       <div className="mb-3 flex items-center justify-between px-2 pt-1">
         <div className="flex items-center gap-2">
@@ -24,7 +24,7 @@ export function DemoShell({
         </div>
         <span className="text-[11px] text-mute">{status}</span>
       </div>
-      <div className="min-h-[360px] rounded-2xl border border-line bg-ink p-4">{children}</div>
+      <div className="min-h-[360px] rounded-2xl border border-stage-line bg-stage p-4">{children}</div>
     </div>
   )
 }

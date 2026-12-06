@@ -123,6 +123,7 @@ export const sideProject = {
 
 export type Role = {
   company: string
+  logo: string
   role: string
   period: string
   context: string
@@ -132,6 +133,7 @@ export type Role = {
 export const experience: Role[] = [
   {
     company: "MyAdvice",
+    logo: "myadvice.svg",
     role: "Product Manager",
     period: "Jul 2024 - Present",
     context:
@@ -146,6 +148,7 @@ export const experience: Role[] = [
   },
   {
     company: "Pluralsight",
+    logo: "pluralsight.svg",
     role: "Product Manager",
     period: "Apr 2023 - Mar 2024",
     context: "Upskilling platform for technology skills.",
@@ -157,6 +160,7 @@ export const experience: Role[] = [
   },
   {
     company: "ElectricPe",
+    logo: "electricpe.webp",
     role: "Associate Product Manager",
     period: "Dec 2021 - Apr 2023",
     context: "EV charging for drivers and charge-point operators.",
@@ -168,6 +172,7 @@ export const experience: Role[] = [
   },
   {
     company: "Embibe",
+    logo: "embibe.svg",
     role: "Product Analyst",
     period: "Sep 2019 - Dec 2021",
     context: "AI-powered personalized learning and assessment.",

@@ -65,15 +65,15 @@ function CaseStudyBlock({ study, flip }: { study: CaseStudy; flip: boolean }) {
         </p>
         <dl className="mt-8 space-y-6">
           <div>
-            <dt className="text-[11px] font-medium tracking-[0.18em] text-paper uppercase">Job</dt>
+            <dt className="text-[11px] font-medium tracking-[0.18em] text-ink uppercase">Job</dt>
             <dd className="mt-2 text-sm leading-relaxed text-mute">{study.job}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium tracking-[0.18em] text-paper uppercase">Decision</dt>
+            <dt className="text-[11px] font-medium tracking-[0.18em] text-ink uppercase">Decision</dt>
             <dd className="mt-2 text-sm leading-relaxed text-mute">{study.decision}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium tracking-[0.18em] text-paper uppercase">Outcome</dt>
+            <dt className="text-[11px] font-medium tracking-[0.18em] text-ink uppercase">Outcome</dt>
             <dd className="mt-2 text-sm leading-relaxed text-mute">{study.outcome}</dd>
           </div>
         </dl>
@@ -81,7 +81,7 @@ function CaseStudyBlock({ study, flip }: { study: CaseStudy; flip: boolean }) {
           <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
             {study.stats.map((stat) => (
               <div key={stat.label}>
-                <dt className="font-serif text-2xl text-paper md:text-3xl">{stat.value}</dt>
+                <dt className="font-serif text-2xl text-ink md:text-3xl">{stat.value}</dt>
                 <dd className="mt-1 text-xs leading-snug text-mute">{stat.label}</dd>
               </div>
             ))}

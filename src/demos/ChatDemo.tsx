@@ -60,7 +60,7 @@ function Bubble({
         className={
           visitor
             ? "max-w-[85%] rounded-2xl rounded-br-md bg-paper px-3.5 py-2.5 text-sm leading-snug text-ink"
-            : "max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-2.5 text-sm leading-snug text-paper"
+            : "max-w-[85%] rounded-2xl rounded-bl-md border border-stage-line bg-stage-surface px-3.5 py-2.5 text-sm leading-snug text-stage-text"
         }
       >
         {children}
@@ -75,12 +75,12 @@ function LeadCard({ reduced }: { reduced: boolean }) {
       initial={reduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="mt-auto rounded-2xl border border-accent/40 bg-accent/10 p-4"
+      className="mt-auto rounded-2xl border border-glow/40 bg-glow/10 p-4"
     >
-      <p className="text-[11px] tracking-[0.16em] text-accent uppercase">CRM lead</p>
-      <p className="mt-2 font-serif text-2xl text-paper">Alex Rivera</p>
-      <p className="mt-1 text-sm text-mute">New-patient consultation</p>
-      <p className="mt-3 text-xs text-paper">Captured from the conversation</p>
+      <p className="text-[11px] tracking-[0.16em] text-glow uppercase">CRM lead</p>
+      <p className="mt-2 font-serif text-2xl text-stage-text">Alex Rivera</p>
+      <p className="mt-1 text-sm text-stage-muted">New-patient consultation</p>
+      <p className="mt-3 text-xs text-stage-text">Captured from the conversation</p>
     </motion.div>
   )
 }

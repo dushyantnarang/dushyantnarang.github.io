@@ -17,7 +17,14 @@ export function Experience() {
               <article className="grid gap-6 border-t border-line py-12 md:grid-cols-[11rem_1fr] md:gap-12">
                 <p className="text-sm text-mute">{role.period}</p>
                 <div>
-                  <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{role.company}</h3>
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{role.company}</h3>
+                    <img
+                      src={`${import.meta.env.BASE_URL}logos/${role.logo}`}
+                      alt=""
+                      className="h-8 w-auto max-w-[10rem] object-contain"
+                    />
+                  </div>
                   <p className="mt-2 text-sm text-accent">{role.role}</p>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">{role.context}</p>
                   <ul className="mt-6 space-y-3">

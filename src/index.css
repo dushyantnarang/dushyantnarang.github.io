@@ -7,37 +7,43 @@
 @theme {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --color-ink: #09090b;
-  --color-surface: #141418;
-  --color-paper: #f4f1ea;
-  --color-mute: #a1a1aa;
-  --color-accent: #d7b08a;
-  --color-line: rgb(244 241 234 / 0.12);
+  --color-ink: #1c1915;
+  --color-surface: #fffcf8;
+  --color-paper: #f3efe6;
+  --color-mute: #5e584f;
+  --color-accent: #8c5734;
+  --color-line: rgb(28 25 21 / 0.12);
+  --color-stage: #171614;
+  --color-stage-text: #f6f1e8;
+  --color-stage-muted: #c4beb4;
+  --color-stage-line: rgb(246 241 232 / 0.14);
+  --color-stage-surface: #24211d;
+  --color-glow: #d7b08a;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  color-scheme: dark;
-  scrollbar-color: #3f3f46 #09090b;
+  color-scheme: light;
+  scrollbar-color: #c8c2b8 #f3efe6;
 }
 
 body {
   margin: 0;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
 ::selection {
-  background: #d7b08a;
-  color: #09090b;
+  background: #8c5734;
+  color: #f3efe6;
 }
 
 :focus-visible {
-  outline: 2px solid #d7b08a;
+  outline: 2px solid #8c5734;
   outline-offset: 3px;
 }
 

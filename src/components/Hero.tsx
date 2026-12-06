@@ -1,4 +1,5 @@
 import { profile } from "../content.ts"
+import { CompanyLogos } from "./CompanyLogos.tsx"
 import { Reveal } from "./Reveal.tsx"
 
 export function Hero() {
@@ -11,7 +12,7 @@ export function Hero() {
           </p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h1 className="mt-6 max-w-5xl font-serif text-[clamp(3.25rem,8vw,7.25rem)] leading-[0.92] tracking-tight text-paper">
+          <h1 className="mt-6 max-w-5xl font-serif text-[clamp(3.25rem,8vw,7.25rem)] leading-[0.92] tracking-tight text-ink">
             {profile.name}
           </h1>
         </Reveal>
@@ -24,17 +25,20 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a
               href="#work"
-              className="inline-flex items-center rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent"
+              className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-accent"
             >
               Selected work
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center rounded-full border border-line px-5 py-2.5 text-sm text-paper transition hover:border-accent hover:text-accent"
+              className="inline-flex items-center rounded-full border border-line px-5 py-2.5 text-sm text-ink transition hover:border-accent hover:text-accent"
             >
               Email
             </a>
           </div>
+        </Reveal>
+        <Reveal delay={0.24}>
+          <CompanyLogos className="mt-16 border-t border-line pt-8" />
         </Reveal>
       </div>
     </section>
