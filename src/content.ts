@@ -137,7 +137,7 @@ export const experience: Role[] = [
     role: "Product Manager",
     period: "Jul 2024 - Present",
     context:
-      "AI-powered growth platform for independent healthcare and legal practices.",
+      "AI-powered practice growth platform for independent healthcare and legal practices - patient acquisition, follow-up, conversion, and reputation on one system.",
     bullets: [
       "Launched Mya Chat, a multi-tenant website assistant with per-client knowledge and CRM lead capture. Scaled to 750+ websites, 125,000+ conversations, and 45,000+ CRM leads.",
       "Own the CRM, which captures 16,000+ new leads a month, and bi-directional email and SMS that have exchanged 120,000+ messages.",
@@ -151,7 +151,7 @@ export const experience: Role[] = [
     logo: "pluralsight.svg",
     role: "Product Manager",
     period: "Apr 2023 - Mar 2024",
-    context: "Upskilling platform for technology skills.",
+    context: "An upskilling platform offering expert-led courses and resources to enhance technology skills.",
     bullets: [
       "Directed Curriculum Workflow, a shared planning system for integrated course plans, cutting content delivery time by 25%.",
       "Shipped content freshness reviews that raised satisfaction from 5 to 9 out of 10 within six months.",
@@ -163,7 +163,7 @@ export const experience: Role[] = [
     logo: "electricpe.webp",
     role: "Associate Product Manager",
     period: "Dec 2021 - Apr 2023",
-    context: "EV charging for drivers and charge-point operators.",
+    context: "A digital platform providing access to a network of electric vehicle charging stations and related services.",
     bullets: [
       "Owned the roadmap for the consumer charging app and the operator app, with a cross-functional team of 15+.",
       "Set up acquisition, activation, engagement, and retention analytics, then used interviews and that data to drive 2x bookings and energy use and 5x quarterly acquisition growth.",
@@ -175,7 +175,7 @@ export const experience: Role[] = [
     logo: "embibe.svg",
     role: "Product Analyst",
     period: "Sep 2019 - Dec 2021",
-    context: "AI-powered personalized learning and assessment.",
+    context: "An AI-powered educational platform offering personalized learning and assessment solutions.",
     bullets: [
       "Managed the knowledge graph that delivered learning outcomes for 2+ million students.",
       "Wrote the requirements for a content management system used by 150+ academicians.",
