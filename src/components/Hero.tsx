@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal.tsx"
 
 export function Hero() {
   return (
-    <section id="top" className="flex min-h-[100svh] flex-col justify-center px-6 py-28">
+    <section id="top" className="px-6 pt-28 pb-8">
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
@@ -24,7 +24,7 @@ export function Hero() {
         <Reveal delay={0.18}>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
-              href="#work"
+              href="/#work"
               className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-accent"
             >
               Selected work
@@ -38,7 +38,7 @@ export function Hero() {
           </div>
         </Reveal>
         <Reveal delay={0.24}>
-          <CompanyLogos className="mt-16 border-t border-line pt-8" />
+          <CompanyLogos className="mt-10 border-t border-line pt-6" />
         </Reveal>
       </div>
     </section>

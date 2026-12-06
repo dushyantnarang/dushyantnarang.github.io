@@ -12,6 +12,13 @@
     <title>Dushyant Narang, Product Manager</title>
   </head>
   <body>
+    <script>
+      ;(function () {
+        var restored = new URLSearchParams(location.search).get("p")
+        if (!restored) return
+        history.replaceState(null, "", "/" + restored.replace(/^\/+/, ""))
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

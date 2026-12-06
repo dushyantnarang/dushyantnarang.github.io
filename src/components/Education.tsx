@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal.tsx"
 
 export function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="px-6 py-24 md:py-32">
+    <section id="education" aria-labelledby="education-heading" className="px-6 py-12 md:py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Education</p>
@@ -11,7 +11,7 @@ export function Education() {
             Study and credentials
           </h2>
         </Reveal>
-        <div className="mt-14 border-b border-line">
+        <div className="mt-8 border-b border-line">
           {education.map((item) => (
             <Reveal key={item.school}>
               <article className="grid gap-3 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:items-baseline md:gap-12">

@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal.tsx"
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="px-6 py-24 md:py-32">
+    <section id="experience" aria-labelledby="experience-heading" className="px-6 py-12 md:py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Experience</p>
@@ -11,10 +11,10 @@ export function Experience() {
             Seven years in product
           </h2>
         </Reveal>
-        <div className="mt-14 border-b border-line">
+        <div className="mt-8 border-b border-line">
           {experience.map((role) => (
             <Reveal key={role.company}>
-              <article className="grid gap-6 border-t border-line py-12 md:grid-cols-[11rem_1fr] md:gap-12">
+              <article className="grid gap-4 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:gap-10">
                 <p className="text-sm text-mute">{role.period}</p>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-4">
@@ -25,7 +25,17 @@ export function Experience() {
                       className="h-8 w-auto max-w-[10rem] object-contain"
                     />
                   </div>
-                  <p className="mt-2 text-sm text-accent">{role.role}</p>
+                  <p className="mt-2 text-sm text-accent">
+                    {role.role}
+                    {role.page ? (
+                      <>
+                        {" "}
+                        <a href={role.page.href} className="underline">
+                          {role.page.label}
+                        </a>
+                      </>
+                    ) : null}
+                  </p>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">{role.context}</p>
                   <ul className="mt-6 space-y-3">
                     {role.bullets.map((bullet) => (

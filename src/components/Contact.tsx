@@ -19,7 +19,7 @@ function LinkedInMark() {
 
 export function Contact() {
   return (
-    <footer id="contact" aria-labelledby="contact-heading" className="border-t border-line px-6 py-24 md:py-32">
+    <footer id="contact" aria-labelledby="contact-heading" className="border-t border-line px-6 py-12 md:py-16">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Contact</p>
@@ -50,7 +50,7 @@ export function Contact() {
             </a>
           </div>
         </Reveal>
-        <p className="mt-20 text-sm text-mute">
+        <p className="mt-10 text-sm text-mute">
           {profile.name}, {profile.location}
         </p>
       </div>

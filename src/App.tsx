@@ -5,8 +5,20 @@ import { Hero } from "./components/Hero.tsx"
 import { Nav } from "./components/Nav.tsx"
 import { Outcomes } from "./components/Outcomes.tsx"
 import { Work } from "./components/Work.tsx"
+import { About } from "./pages/About.tsx"
+import { PsBuddy } from "./pages/PsBuddy.tsx"
+
+function currentPath() {
+  const path = window.location.pathname.replace(/\/+$/, "")
+  return path === "" ? "/" : path
+}
 
 export default function App() {
+  const path = currentPath()
+
+  if (path === "/about") return <About />
+  if (path === "/work/ps-buddy") return <PsBuddy />
+
   return (
     <>
       <Nav />

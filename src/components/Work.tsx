@@ -13,7 +13,7 @@ const demos: Record<DemoKind, () => ReactElement> = {
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="px-6 py-24 md:py-32">
+    <section id="work" aria-labelledby="work-heading" className="px-6 py-12 md:py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
@@ -27,13 +27,13 @@ export function Work() {
           </p>
         </Reveal>
 
-        <div className="mt-20 space-y-24 md:space-y-32">
+        <div className="mt-10 space-y-12">
           {caseStudies.map((study, index) => (
             <CaseStudyBlock key={study.id} study={study} flip={index % 2 === 1} />
           ))}
         </div>
 
-        <Reveal className="mt-24">
+        <Reveal className="mt-12">
           <article className="rounded-3xl border border-line bg-surface p-8 md:p-10">
             <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
               {sideProject.index}
@@ -56,7 +56,7 @@ function CaseStudyBlock({ study, flip }: { study: CaseStudy; flip: boolean }) {
   const Demo = demos[study.demo]
 
   return (
-    <article className="grid items-center gap-12 border-t border-line pt-16 lg:grid-cols-2 lg:gap-16">
+    <article className="grid items-center gap-8 border-t border-line pt-10 lg:grid-cols-2 lg:gap-12">
       <Reveal className={flip ? "lg:order-2" : undefined}>
         <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">{study.index}</p>
         <h3 className="mt-3 font-serif text-4xl tracking-tight md:text-5xl">{study.title}</h3>

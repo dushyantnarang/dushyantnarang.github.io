@@ -3,6 +3,14 @@ import { useEffect, useState } from "react"
 import { navItems, profile } from "../content.ts"
 import { useActiveSection } from "../useActiveSection.ts"
 
+function isCurrent(id: string, active: string) {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/"
+  if (id === "about") return path === "/about"
+  if (path === "/work/ps-buddy") return id === "work"
+  if (path !== "/") return false
+  return active === id
+}
+
 export function Nav() {
   const active = useActiveSection()
   const [open, setOpen] = useState(false)
@@ -21,13 +29,13 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
       <a
-        href="#work"
+        href="/#work"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Skip to work
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#top" onClick={close} className="font-serif text-lg text-ink">
+        <a href="/" onClick={close} className="font-serif text-lg text-ink">
           {profile.name}
         </a>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -35,14 +43,14 @@ export function Nav() {
             <a
               key={item.id}
               href={item.href}
-              aria-current={active === item.id ? "true" : undefined}
+              aria-current={isCurrent(item.id, active) ? "true" : undefined}
               className={`text-sm tracking-wide ${
-                active === item.id ? "text-ink" : "text-mute hover:text-ink"
+                isCurrent(item.id, active) ? "text-ink" : "text-mute hover:text-ink"
               }`}
             >
               {item.label}
               <span
-                className={`mt-1 block h-px ${active === item.id ? "bg-accent" : "bg-transparent"}`}
+                className={`mt-1 block h-px ${isCurrent(item.id, active) ? "bg-accent" : "bg-transparent"}`}
               />
             </a>
           ))}
@@ -69,9 +77,9 @@ export function Nav() {
               key={item.id}
               href={item.href}
               onClick={close}
-              aria-current={active === item.id ? "true" : undefined}
+              aria-current={isCurrent(item.id, active) ? "true" : undefined}
               className={`block py-3 text-base ${
-                active === item.id ? "text-ink" : "text-mute"
+                isCurrent(item.id, active) ? "text-ink" : "text-mute"
               }`}
             >
               {item.label}
