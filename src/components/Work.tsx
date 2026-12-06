@@ -1,5 +1,5 @@
 import type { ReactElement } from "react"
-import { caseStudies, sideProject, type CaseStudy, type DemoKind } from "../content.ts"
+import { caseStudies, type CaseStudy, type DemoKind } from "../content.ts"
 import { ChatDemo } from "../demos/ChatDemo.tsx"
 import { CopilotDemo } from "../demos/CopilotDemo.tsx"
 import { WorkflowDemo } from "../demos/WorkflowDemo.tsx"
@@ -13,7 +13,7 @@ const demos: Record<DemoKind, () => ReactElement> = {
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="px-6 py-12 md:py-14">
+    <section id="work" aria-labelledby="work-heading" className="px-6 pt-24 pb-12 md:pt-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
@@ -32,21 +32,6 @@ export function Work() {
             <CaseStudyBlock key={study.id} study={study} flip={index % 2 === 1} />
           ))}
         </div>
-
-        <Reveal className="mt-12">
-          <article className="rounded-3xl border border-line bg-surface p-8 md:p-10">
-            <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
-              {sideProject.index}
-            </p>
-            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{sideProject.title}</h3>
-              <p className="text-sm text-mute">
-                {sideProject.org}, {sideProject.period}
-              </p>
-            </div>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-mute">{sideProject.summary}</p>
-          </article>
-        </Reveal>
       </div>
     </section>
   )

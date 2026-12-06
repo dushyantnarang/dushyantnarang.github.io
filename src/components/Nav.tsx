@@ -6,9 +6,10 @@ import { useActiveSection } from "../useActiveSection.ts"
 function isCurrent(id: string, active: string) {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
   if (id === "about") return path === "/about"
-  if (path === "/work/ps-buddy") return id === "work"
-  if (path !== "/") return false
-  return active === id
+  if (id === "work") return path === "/work" || path === "/work/ps-buddy"
+  if (id === "resume") return path === "/resume"
+  if (id === "contact") return path === "/" && active === "contact"
+  return false
 }
 
 export function Nav() {
@@ -29,7 +30,7 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
       <a
-        href="/#work"
+        href="/work"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Skip to work

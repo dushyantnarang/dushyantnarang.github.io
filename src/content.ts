@@ -11,17 +11,17 @@ export const profile = {
 
 export const navItems = [
   { href: "/about", id: "about", label: "About" },
-  { href: "/#work", id: "work", label: "Work" },
-  { href: "/#experience", id: "experience", label: "Experience" },
-  { href: "/#education", id: "education", label: "Education" },
+  { href: "/work", id: "work", label: "Work" },
+  { href: "/resume", id: "resume", label: "Resume" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ] as const
 
 export const aboutParagraphs = [
-  "I'm a product manager with 7 years across B2B SaaS, platform, and consumer apps. I now build AI products for healthcare practice growth at MyAdvice: conversational assistants, an in-product copilot, and workflow automation.",
-  "Mya Chat, the website assistant I launched, has handled 125,000+ conversations and captured 45,000+ CRM leads, about 36% of those chats. The automation layer is built for the 22,000+ leads and reviews clients receive each month. I turn support and usage signals into scoped releases, with evaluation, privacy, and governance built in.",
-  "Before MyAdvice I was a product manager at Pluralsight. Curriculum Workflow cut content delivery time by 25%, and PS Buddy, a generative AI coding assistant for learners, improved lab completion by 20%. At ElectricPe I owned the consumer and operator charging apps. A charging subscription contributed 60% of monthly recurring revenue and improved retention by 35%. At Embibe I managed a knowledge graph that delivered learning outcomes for 2+ million students.",
-  "I am in the Executive Programme in Business Management at the Indian School of Business. I have an M.Tech in Electrical Engineering from NIT Rourkela and a B.Tech in Electrical and Electronics Engineering from the College of Engineering Roorkee.",
+  "I started in product at Embibe, an AI learning platform. The work was the knowledge graph and the content system academicians used to build what students studied.",
+  "I then owned the product at ElectricPe: the consumer charging app and the operator app. The job was discovery with drivers and charge-point operators, and a subscription that gave the service a reason to stay.",
+  "At Pluralsight I worked on how curriculum teams turn research into course plans, and I defined PS Buddy, a generative AI assistant that sits with a learner inside a lab.",
+  "I now build the AI layer at MyAdvice for healthcare and legal practices. A website assistant answers from each practice's own knowledge. An in-product copilot lets a client ask, look up their account, and raise a support issue. Workflow automation follows up on leads and reviews without a person in the loop.",
+  "I am in the Executive Programme in Business Management at the Indian School of Business. I studied electrical engineering at NIT Rourkela, after a B.Tech at the College of Engineering Roorkee.",
 ]
 
 export const outcomes = [
@@ -161,7 +161,7 @@ export const experience: Role[] = [
     role: "Product Manager",
     period: "Apr 2023 - Mar 2024",
     context: "An upskilling platform offering expert-led courses and resources to enhance technology skills.",
-    page: { href: "/work/ps-buddy", label: "PS Buddy" },
+    page: { href: "/work#ps-buddy", label: "PS Buddy" },
     bullets: [
       "Directed Curriculum Workflow, a shared planning system for integrated course plans, cutting content delivery time by 25%.",
       "Shipped content freshness reviews that raised satisfaction from 5 to 9 out of 10 within six months.",
@@ -182,7 +182,7 @@ export const experience: Role[] = [
   },
   {
     company: "Embibe",
-    logo: "embibe.svg",
+    logo: "embibe.png",
     role: "Product Analyst",
     period: "Sep 2019 - Dec 2021",
     context: "An AI-powered educational platform offering personalized learning and assessment solutions.",
@@ -212,7 +212,32 @@ export const education = [
   },
 ]
 
-export const credentials = [
-  "Certified Scrum Product Owner, Scrum Alliance",
-  "Product Management Certification, Pendo and Mind the Product",
+export const resumeSummary =
+  "Product manager with 7 years in product across B2B SaaS, platform, and consumer apps, now building AI products for healthcare practice growth at MyAdvice. Recent work spans conversational AI and workflow automation. Shipped an AI website assistant that turns about 36% of conversations into leads, and an automation layer built for the 22,000+ leads and reviews clients receive each month. Turns support and usage signals into scoped releases, with evaluation, privacy, and governance built in."
+
+export const skillGroups = [
+  {
+    label: "Certifications",
+    items:
+      "Certified Scrum Product Owner (Scrum Alliance), Product Management Certification (Pendo and Mind the Product), The Data Science Course (Udemy)",
+  },
+  {
+    label: "Analytics",
+    items: "Google Analytics, Mixpanel, Pendo, Python, SQL, Looker Studio",
+  },
+  {
+    label: "Generative AI",
+    items:
+      "Conversational AI, RAG, automation pipelines, OpenAI APIs, Cursor, Codex, knowledge systems, evals, MCP, prompt engineering",
+  },
+  {
+    label: "Tools",
+    items:
+      "AWS, Confluence, Figma, Git, Google Sheets, Jira, Kanban, Miro, Notion, n8n, Obsidian, Scrum",
+  },
+  {
+    label: "Practice",
+    items:
+      "A/B testing, backlog refinement, competitive analysis, feature prioritization, market research, requirements, sprint planning, stakeholder management, user stories, wireframing",
+  },
 ]

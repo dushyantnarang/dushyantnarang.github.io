@@ -24,7 +24,7 @@ export function Hero() {
         <Reveal delay={0.18}>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
-              href="/#work"
+              href="/work"
               className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-accent"
             >
               Selected work

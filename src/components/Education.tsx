@@ -1,4 +1,4 @@
-import { credentials, education } from "../content.ts"
+import { education } from "../content.ts"
 import { Reveal } from "./Reveal.tsx"
 
 export function Education() {
@@ -6,9 +6,8 @@ export function Education() {
     <section id="education" aria-labelledby="education-heading" className="px-6 py-12 md:py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Education</p>
-          <h2 id="education-heading" className="mt-3 font-serif text-4xl tracking-tight md:text-5xl">
-            Study and credentials
+          <h2 id="education-heading" className="font-serif text-4xl tracking-tight md:text-5xl">
+            Education
           </h2>
         </Reveal>
         <div className="mt-8 border-b border-line">
@@ -24,18 +23,6 @@ export function Education() {
             </Reveal>
           ))}
         </div>
-        <Reveal>
-          <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {credentials.map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-line px-4 py-2 text-sm text-mute"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   )

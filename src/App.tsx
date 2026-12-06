@@ -1,12 +1,10 @@
 import { Contact } from "./components/Contact.tsx"
-import { Education } from "./components/Education.tsx"
-import { Experience } from "./components/Experience.tsx"
 import { Hero } from "./components/Hero.tsx"
 import { Nav } from "./components/Nav.tsx"
 import { Outcomes } from "./components/Outcomes.tsx"
-import { Work } from "./components/Work.tsx"
 import { About } from "./pages/About.tsx"
-import { PsBuddy } from "./pages/PsBuddy.tsx"
+import { Resume } from "./pages/Resume.tsx"
+import { WorkPage } from "./pages/WorkPage.tsx"
 
 function currentPath() {
   const path = window.location.pathname.replace(/\/+$/, "")
@@ -17,7 +15,8 @@ export default function App() {
   const path = currentPath()
 
   if (path === "/about") return <About />
-  if (path === "/work/ps-buddy") return <PsBuddy />
+  if (path === "/work" || path === "/work/ps-buddy") return <WorkPage />
+  if (path === "/resume") return <Resume />
 
   return (
     <>
@@ -25,9 +24,6 @@ export default function App() {
       <main>
         <Hero />
         <Outcomes />
-        <Work />
-        <Experience />
-        <Education />
       </main>
       <Contact />
     </>
