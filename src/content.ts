@@ -10,18 +10,16 @@ export const profile = {
 }
 
 export const navItems = [
-  { href: "/about", id: "about", label: "About" },
   { href: "/work", id: "work", label: "Work" },
   { href: "/resume", id: "resume", label: "Resume" },
-  { href: "/#contact", id: "contact", label: "Contact" },
+  { href: "/contact", id: "contact", label: "Contact" },
 ] as const
 
 export const aboutParagraphs = [
-  "I started in product at Embibe, an AI learning platform. The work was the knowledge graph and the content system academicians used to build what students studied.",
-  "I then owned the product at ElectricPe: the consumer charging app and the operator app. The job was discovery with drivers and charge-point operators, and a subscription that gave the service a reason to stay.",
-  "At Pluralsight I worked on how curriculum teams turn research into course plans, and I defined PS Buddy, a generative AI assistant that sits with a learner inside a lab.",
   "I now build the AI layer at MyAdvice for healthcare and legal practices. A website assistant answers from each practice's own knowledge. An in-product copilot lets a client ask, look up their account, and raise a support issue. Workflow automation follows up on leads and reviews without a person in the loop.",
-  "I am in the Executive Programme in Business Management at the Indian School of Business. I studied electrical engineering at NIT Rourkela, after a B.Tech at the College of Engineering Roorkee.",
+  "At Pluralsight I worked on how curriculum teams turn research into course plans, and I defined PS Buddy, a generative AI assistant that sits with a learner inside a lab.",
+  "At ElectricPe I owned the consumer charging app and the operator app. The job was discovery with drivers and charge-point operators, and a subscription that gave the service a reason to stay.",
+  "I started in product at Embibe, an AI learning platform. The work was the knowledge graph and the content system academicians used to build what students studied.",
 ]
 
 export const outcomes = [
@@ -47,15 +45,14 @@ export const outcomes = [
   },
 ]
 
-export type DemoKind = "chat" | "copilot" | "workflow"
+export type DemoKind = "chat" | "copilot"
 
 export type CaseStudy = {
   id: string
-  index: string
   title: string
-  org: string
-  period: string
-  demo: DemoKind
+  demo?: DemoKind
+  image?: string
+  imageAlt?: string
   job: string
   decision: string
   outcome: string
@@ -63,59 +60,66 @@ export type CaseStudy = {
   points?: string[]
 }
 
-export const caseStudies: CaseStudy[] = [
+export type WorkGroup = {
+  id: string
+  company: string
+  period: string
+  studies: CaseStudy[]
+}
+
+export const workGroups: WorkGroup[] = [
   {
-    id: "mya-chat",
-    index: "01",
-    title: "Mya Chat",
-    org: "MyAdvice",
+    id: "myadvice",
+    company: "MyAdvice",
     period: "2024 - present",
-    demo: "chat",
-    job: "Answer from each practice's own knowledge, then capture a CRM lead while the visitor is still on the site.",
-    decision:
-      "Prioritized conversational lead capture. Visitors leave the script, and a static form cannot answer the question or recover the lead.",
-    outcome:
-      "Live on 750+ client websites. 125,000+ conversations have produced 45,000+ CRM leads: about 36% of chats captured as leads.",
-    stats: [
-      { value: "750+", label: "Client websites" },
-      { value: "125,000+", label: "Conversations" },
-      { value: "36%", label: "Chat-to-lead" },
+    studies: [
+      {
+        id: "mya-chat",
+        title: "Mya Chat",
+        demo: "chat",
+        job: "Answer from each practice's own knowledge, then capture a CRM lead while the visitor is still on the site.",
+        decision:
+          "Prioritized conversational lead capture. Visitors leave the script, and a static form cannot answer the question or recover the lead.",
+        outcome:
+          "Live on 750+ client websites. 125,000+ conversations have produced 45,000+ CRM leads: about 36% of chats captured as leads.",
+        stats: [
+          { value: "750+", label: "Client websites" },
+          { value: "125,000+", label: "Conversations" },
+          { value: "36%", label: "Chat-to-lead" },
+        ],
+      },
+      {
+        id: "ask-mya",
+        title: "Ask Mya",
+        demo: "copilot",
+        job: "Let a client ask a question, pull account context, and raise a support issue with that context attached.",
+        decision:
+          "Defined a routed assistant that confirms before it writes: answer from help content, look up the account, then escalate after the client confirms.",
+        outcome:
+          "Ask Mya is in production behind account-level controls, with an evaluation suite, response guardrails, and a controlled rollout.",
+        points: [
+          "Answers grounded in Help Center content",
+          "Account-aware lookup before a recommendation",
+          "Support tickets created only after confirmation",
+        ],
+      },
     ],
   },
   {
-    id: "ask-mya",
-    index: "02",
-    title: "Ask Mya",
-    org: "MyAdvice",
-    period: "2024 - present",
-    demo: "copilot",
-    job: "Let a client ask a question, pull account context, and raise a support issue with that context attached.",
-    decision:
-      "Defined a routed assistant that confirms before it writes: answer from help content, look up the account, then escalate after the client confirms.",
-    outcome:
-      "Ask Mya is in production behind account-level controls, with an evaluation suite, response guardrails, and a controlled rollout.",
-    points: [
-      "Answers grounded in Help Center content",
-      "Account-aware lookup before a recommendation",
-      "Support tickets created only after confirmation",
-    ],
-  },
-  {
-    id: "workflow",
-    index: "03",
-    title: "Workflow Automation and CRM",
-    org: "MyAdvice",
-    period: "2024 - present",
-    demo: "workflow",
-    job: "Follow up on leads and reviews without a person in the loop, and keep every email and SMS on the lead record.",
-    decision:
-      "Scheduled and event-based triggers cover lead engagement, review responses, and outbound webhooks. Email and SMS stay on the lead through SendGrid and Twilio.",
-    outcome:
-      "The CRM captures 16,000+ new leads a month. Bi-directional email and SMS have exchanged 120,000+ messages. Automations have run 13,000+ actions.",
-    stats: [
-      { value: "16,000+", label: "Leads a month" },
-      { value: "120,000+", label: "Messages exchanged" },
-      { value: "13,000+", label: "Automated actions" },
+    id: "pluralsight",
+    company: "Pluralsight",
+    period: "2023 - 2024",
+    studies: [
+      {
+        id: "ps-buddy",
+        title: "PS Buddy",
+        image: "ps-buddy.gif",
+        imageAlt: "PS Buddy answering a learner inside a Pluralsight lab",
+        job: "Help a learner finish a coding lab when they get stuck on the exercise.",
+        decision:
+          "Defined PS Buddy as a generative AI coding assistant, with the requirements, success metrics, prompt behavior, and evaluation criteria set before the build.",
+        outcome: "Lab completion rose 20%. Shown at Vista Hackathon 2023.",
+      },
     ],
   },
 ]

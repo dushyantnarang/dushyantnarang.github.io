@@ -28,10 +28,16 @@ export function Resume() {
         <Experience />
         <Education />
         <section className="mx-auto max-w-6xl px-6 pb-4">
-          <h2 className="font-serif text-3xl tracking-tight text-ink">Handovr</h2>
-          <p className="mt-2 text-sm text-mute">
-            {sideProject.org}, {sideProject.period}
-          </p>
+          <h2 className="font-serif text-3xl tracking-tight text-ink">
+            <a
+              href="https://www.handovr.co.in/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="underline decoration-line underline-offset-4 hover:text-accent"
+            >
+              Handovr
+            </a>
+          </h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-mute">{sideProject.summary}</p>
         </section>
         <section className="mx-auto max-w-6xl px-6 py-12">

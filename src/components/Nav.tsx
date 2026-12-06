@@ -1,19 +1,16 @@
 import { Menu, X } from "lucide-react"
 import { useEffect, useState } from "react"
 import { navItems, profile } from "../content.ts"
-import { useActiveSection } from "../useActiveSection.ts"
 
-function isCurrent(id: string, active: string) {
+function isCurrent(id: string) {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
-  if (id === "about") return path === "/about"
   if (id === "work") return path === "/work" || path === "/work/ps-buddy"
   if (id === "resume") return path === "/resume"
-  if (id === "contact") return path === "/" && active === "contact"
+  if (id === "contact") return path === "/contact"
   return false
 }
 
 export function Nav() {
-  const active = useActiveSection()
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -44,14 +41,14 @@ export function Nav() {
             <a
               key={item.id}
               href={item.href}
-              aria-current={isCurrent(item.id, active) ? "true" : undefined}
+              aria-current={isCurrent(item.id) ? "true" : undefined}
               className={`text-sm tracking-wide ${
-                isCurrent(item.id, active) ? "text-ink" : "text-mute hover:text-ink"
+                isCurrent(item.id) ? "text-ink" : "text-mute hover:text-ink"
               }`}
             >
               {item.label}
               <span
-                className={`mt-1 block h-px ${isCurrent(item.id, active) ? "bg-accent" : "bg-transparent"}`}
+                className={`mt-1 block h-px ${isCurrent(item.id) ? "bg-accent" : "bg-transparent"}`}
               />
             </a>
           ))}
@@ -78,9 +75,9 @@ export function Nav() {
               key={item.id}
               href={item.href}
               onClick={close}
-              aria-current={isCurrent(item.id, active) ? "true" : undefined}
+              aria-current={isCurrent(item.id) ? "true" : undefined}
               className={`block py-3 text-base ${
-                isCurrent(item.id, active) ? "text-ink" : "text-mute"
+                isCurrent(item.id) ? "text-ink" : "text-mute"
               }`}
             >
               {item.label}

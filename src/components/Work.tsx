@@ -1,14 +1,12 @@
 import type { ReactElement } from "react"
-import { caseStudies, type CaseStudy, type DemoKind } from "../content.ts"
+import { workGroups, type CaseStudy, type DemoKind } from "../content.ts"
 import { ChatDemo } from "../demos/ChatDemo.tsx"
 import { CopilotDemo } from "../demos/CopilotDemo.tsx"
-import { WorkflowDemo } from "../demos/WorkflowDemo.tsx"
 import { Reveal } from "./Reveal.tsx"
 
 const demos: Record<DemoKind, () => ReactElement> = {
   chat: ChatDemo,
   copilot: CopilotDemo,
-  workflow: WorkflowDemo,
 }
 
 export function Work() {
@@ -16,20 +14,24 @@ export function Work() {
     <section id="work" aria-labelledby="work-heading" className="px-6 pt-24 pb-12 md:pt-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
-            Selected work
-          </p>
-          <h2 id="work-heading" className="mt-3 font-serif text-4xl tracking-tight md:text-5xl">
-            Products in market
+          <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">Work</p>
+          <h2 id="work-heading" className="mt-3 font-serif text-5xl tracking-tight text-ink md:text-6xl">
+            Selected Work
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mute">
-            Conversational capture, an in-product copilot, and automation on the lead record.
-          </p>
         </Reveal>
 
-        <div className="mt-10 space-y-12">
-          {caseStudies.map((study, index) => (
-            <CaseStudyBlock key={study.id} study={study} flip={index % 2 === 1} />
+        <div className="mt-12 space-y-16">
+          {workGroups.map((group) => (
+            <section key={group.id} aria-labelledby={`${group.id}-heading`}>
+              <h3 id={`${group.id}-heading`} className="font-serif text-2xl tracking-tight text-ink md:text-3xl">
+                {group.company} ({group.period})
+              </h3>
+              <div className="mt-6 space-y-12">
+                {group.studies.map((study, index) => (
+                  <CaseStudyBlock key={study.id} study={study} flip={index % 2 === 1} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </div>
@@ -38,16 +40,13 @@ export function Work() {
 }
 
 function CaseStudyBlock({ study, flip }: { study: CaseStudy; flip: boolean }) {
-  const Demo = demos[study.demo]
-
   return (
-    <article className="grid items-center gap-8 border-t border-line pt-10 lg:grid-cols-2 lg:gap-12">
+    <article
+      id={study.id}
+      className="grid scroll-mt-24 items-center gap-8 border-t border-line pt-10 lg:grid-cols-2 lg:gap-12"
+    >
       <Reveal className={flip ? "lg:order-2" : undefined}>
-        <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">{study.index}</p>
-        <h3 className="mt-3 font-serif text-4xl tracking-tight md:text-5xl">{study.title}</h3>
-        <p className="mt-3 text-sm text-mute">
-          {study.org}, {study.period}
-        </p>
+        <h4 className="font-serif text-4xl tracking-tight md:text-5xl">{study.title}</h4>
         <dl className="mt-8 space-y-6">
           <div>
             <dt className="text-[11px] font-medium tracking-[0.18em] text-ink uppercase">Job</dt>
@@ -84,8 +83,24 @@ function CaseStudyBlock({ study, flip }: { study: CaseStudy; flip: boolean }) {
         ) : null}
       </Reveal>
       <Reveal className={flip ? "lg:order-1" : undefined} delay={0.08}>
-        <Demo />
+        <StudyMedia study={study} />
       </Reveal>
     </article>
   )
+}
+
+function StudyMedia({ study }: { study: CaseStudy }) {
+  if (study.image) {
+    return (
+      <img
+        src={`${import.meta.env.BASE_URL}${study.image}`}
+        alt={study.imageAlt ?? ""}
+        className="w-full border border-line"
+      />
+    )
+  }
+
+  if (!study.demo) return null
+  const Demo = demos[study.demo]
+  return <Demo />
 }
