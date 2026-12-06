@@ -13,18 +13,20 @@ export function Experience() {
           {experience.map((role) => (
             <Reveal key={role.company}>
               <article className="border-t border-line py-8">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <h3 className="font-serif text-3xl tracking-tight md:text-4xl">{role.company}</h3>
+                <div className="flex items-center justify-between gap-6">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-3xl tracking-tight text-ink md:text-4xl">{role.company}</h3>
+                    <p className="mt-2 text-sm text-accent">
+                      {role.role}
+                      <span className="text-mute"> · {role.period}</span>
+                    </p>
+                  </div>
                   <img
                     src={`${import.meta.env.BASE_URL}logos/${role.logo}`}
                     alt=""
-                    className="h-8 w-auto max-w-[10rem] object-contain"
+                    className="h-10 w-36 shrink-0 object-contain object-right"
                   />
                 </div>
-                <p className="mt-2 text-sm text-accent">
-                  {role.role}
-                  <span className="text-mute"> · {role.period}</span>
-                </p>
                 <p className="mt-3 text-sm leading-relaxed text-mute">{role.context}</p>
                 <ul className="mt-6 space-y-3">
                     {role.bullets.map((bullet) => (
