@@ -5,7 +5,6 @@ import { navItems, profile } from "../content.ts"
 function isCurrent(id: string) {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
   if (id === "work") return path === "/work" || path === "/work/ps-buddy"
-  if (id === "resume") return path === "/resume"
   if (id === "contact") return path === "/contact"
   return false
 }

@@ -11,7 +11,6 @@ export const profile = {
 
 export const navItems = [
   { href: "/work", id: "work", label: "Work" },
-  { href: "/resume", id: "resume", label: "Resume" },
   { href: "/contact", id: "contact", label: "Contact" },
 ] as const
 
@@ -124,126 +123,9 @@ export const workGroups: WorkGroup[] = [
   },
 ]
 
-export const sideProject = {
-  index: "04",
-  title: "Handovr",
-  org: "Independent",
-  period: "2026",
-  summary:
-    "B2B SaaS post-booking operating layer for Indian real estate developers and buyers. Gives developers and buyers shared visibility into construction progress, payments, RERA/OC compliance, and handover. Built solo end-to-end (product, design, and engineering) from an ISB Executive Programme capstone.",
-}
-
-export type Role = {
-  company: string
-  logo: string
-  role: string
-  period: string
-  context: string
-  bullets: string[]
-}
-
-export const experience: Role[] = [
-  {
-    company: "MyAdvice",
-    logo: "myadvice.svg",
-    role: "Product Manager",
-    period: "Jul 2024 - Present",
-    context:
-      "AI-powered practice growth platform for independent healthcare and legal practices - patient acquisition, follow-up, conversion, and reputation on one system.",
-    bullets: [
-      "Defined and launched Mya Chat, a multi-tenant AI website assistant using per-client knowledge, configurable behaviour, and CRM-integrated lead workflows. Scaled to 750+ client websites, handling 125,000+ conversations and generating 45,000+ CRM leads.",
-      "Own the CRM in Success Center, capturing 16,000+ new leads a month. Built bi-directional email and SMS on SendGrid and Twilio, exchanging 120,000+ messages with leads.",
-      "Led the buildout of Ask Mya, shifting Success Center from menu navigation to an AI copilot: clients ask questions, act on leads and reviews, and raise support issues as enriched Zendesk tickets in one conversation. Built on intent classification, RAG, and MCP; owned evaluation, guardrails, and controlled rollout.",
-      "Designed and launched a configurable Workflow Automation layer for lead engagement, review responses, and outbound webhooks, supporting scheduled and event-based triggers and running 13,000+ automated actions without staff input.",
-      "Owned strategy and roadmap for Take Actions in the Success Center 2.0 rebuild, unifying leads, reviews, social posts, listings and website content into a single workspace.",
-    ],
-  },
-  {
-    company: "Pluralsight",
-    logo: "pluralsight.svg",
-    role: "Product Manager",
-    period: "Apr 2023 - Mar 2024",
-    context: "An upskilling platform offering expert-led courses and resources to enhance technology skills.",
-    bullets: [
-      "Directed the roadmap and delivery of Curriculum Workflow, a shared planning system that enabled content teams to create and manage Integrated Learning Experience (ILX) course plans, reducing content delivery time by 25%.",
-      "Implemented Content Freshness Review workflows to systematically identify and refresh outdated content, increasing customer satisfaction from 5 to 9 out of 10 within six months.",
-      "Designed PS Buddy, a generative AI coding assistant for learners. Defined product requirements, success metrics, prompt behavior, and evaluation criteria, improving lab completion rates by 20%. Showcased at Vista Hackathon 2023.",
-    ],
-  },
-  {
-    company: "ElectricPe",
-    logo: "electricpe.webp",
-    role: "Associate Product Manager",
-    period: "Dec 2021 - Apr 2023",
-    context: "A digital platform providing access to a network of electric vehicle charging stations and related services.",
-    bullets: [
-      "Owned the product roadmap for EV charging (consumer) and Charge Point Operator (CPO) apps, leading a cross-functional team of 15+ engineers, QA specialists, and designers across both platforms.",
-      "Instrumented product analytics across acquisition, activation, engagement, and retention using Mixpanel, establishing the data foundation for customer discovery and pricing strategy work.",
-      "Led customer discovery through user interviews, behavioral analytics, and persona development across commercial and personal EV segments, surfacing product gaps that drove 2x growth in user bookings and consumption (kWh) and 5x growth in user acquisition QoQ.",
-      "Designed and launched an EV charging subscription plan using pricing experiments and wallet-share analysis, contributing 60% of monthly recurring revenue and improving customer retention by 35%.",
-    ],
-  },
-  {
-    company: "Embibe",
-    logo: "embibe.png",
-    role: "Product Analyst",
-    period: "Sep 2019 - Dec 2021",
-    context: "An AI-powered educational platform offering personalized learning and assessment solutions.",
-    bullets: [
-      "Developed and managed Embibe's Knowledge Graph, tracking key performance indicators to guide ongoing product improvements. Learning outcomes delivered for 2+ million students.",
-      "Created and maintained product requirement documents to define product scope, features, and functionality for a content management system used by 150+ academicians.",
-      "Collaborated with Engineering and Content teams to resolve data discrepancies and deliver 2.5+ million entities for product launch.",
-    ],
-  },
-]
-
-export const education = [
-  {
-    school: "Indian School of Business Executive Education",
-    logo: "isb-mark.png",
-    credential: "Executive Programme in Business Management",
-    period: "Sep 2025 - Jun 2026",
-  },
-  {
-    school: "National Institute of Technology, Rourkela",
-    logo: "nit-rourkela.png",
-    credential: "M.Tech, Electrical Engineering",
-    period: "Jul 2017 - May 2019",
-  },
-  {
-    school: "College of Engineering Roorkee",
-    logo: "coer.png",
-    credential: "B.Tech, Electrical and Electronics Engineering",
-    period: "Jul 2012 - May 2016",
-  },
-]
-
-export const resumeSummary =
-  "Product manager with 7 years in product across B2B SaaS, platform, and consumer apps, now building AI products for healthcare practice growth at MyAdvice. Experienced leading end-to-end product development, with recent work spanning conversational AI and workflow automation. Shipped an AI website assistant that turns about 36% of conversations into leads, and an automation layer built for the 22,000+ leads and reviews clients receive each month. Partners with stakeholders to turn support and usage signals into scoped releases, with evaluation, privacy, and governance built in."
-
-export const skillGroups = [
-  {
-    label: "Certifications",
-    items:
-      "Certified Scrum Product Owner (Scrum Alliance), Product Management Certification Course (Pendo x Mind the Product), The Data Science Course: Complete Data Science Bootcamp (Udemy)",
-  },
-  {
-    label: "Analytics and visualization",
-    items: "Google Analytics, Mixpanel, Pendo, Python, SQL, Looker Studio",
-  },
-  {
-    label: "Generative AI and LLMs",
-    items:
-      "Conversational AI, RAG, automation pipelines, OpenAI APIs, Cursor, Codex, knowledge systems, evals, MCP integrations, prompt engineering",
-  },
-  {
-    label: "Tools and frameworks",
-    items:
-      "AWS, Confluence, Figma, Git, Google Sheets, Jira, Kanban, Miro, MS Office, Notion, n8n, Obsidian, Scrum, Stitch",
-  },
-  {
-    label: "Techniques",
-    items:
-      "A/B testing, agile, backlog refinement, competitive analysis, feature prioritization, market research, product lifecycle management, requirements gathering, sprint planning, stakeholder management, user acceptance testing, user stories, wireframing",
-  },
+export const experience = [
+  { company: "MyAdvice", logo: "myadvice.svg" },
+  { company: "Pluralsight", logo: "pluralsight.svg" },
+  { company: "ElectricPe", logo: "electricpe.webp" },
+  { company: "Embibe", logo: "embibe.png" },
 ]
