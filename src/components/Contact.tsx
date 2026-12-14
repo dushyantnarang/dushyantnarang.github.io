@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react"
 import { profile } from "../content.ts"
+import { GitHubMark } from "./GitHubMark.tsx"
 import { Reveal } from "./Reveal.tsx"
 
 function LinkedInMark() {
@@ -46,6 +47,17 @@ export function Contact() {
             >
               <LinkedInMark />
               {profile.linkedinLabel}
+              <ArrowUpRight size={16} strokeWidth={1.5} />
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="GitHub profile, opens in a new tab"
+              className="inline-flex items-center gap-3 rounded-full border border-line px-5 py-3 text-sm text-ink transition hover:border-accent hover:text-accent"
+            >
+              <GitHubMark size={16} />
+              {profile.githubLabel}
               <ArrowUpRight size={16} strokeWidth={1.5} />
             </a>
           </div>

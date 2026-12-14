@@ -5,12 +5,15 @@ export const profile = {
   email: "dushyantnarang@gmail.com",
   linkedin: "https://www.linkedin.com/in/dushyantnarang/",
   linkedinLabel: "linkedin.com/in/dushyantnarang",
+  github: "https://github.com/dushyantnarang",
+  githubLabel: "github.com/dushyantnarang",
   headline:
     "Product manager shipping conversational AI, in-product copilots, and workflow automation for healthcare practice growth.",
 }
 
 export const navItems = [
   { href: "/work", id: "work", label: "Work" },
+  { href: "/pm-os", id: "pm-os", label: "PM OS" },
   { href: "/contact", id: "contact", label: "Contact" },
 ] as const
 

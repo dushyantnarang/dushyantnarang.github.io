@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react"
 import { aboutParagraphs, profile } from "../content.ts"
 import { CompanyLogos } from "./CompanyLogos.tsx"
+import { GitHubMark } from "./GitHubMark.tsx"
 import { Reveal } from "./Reveal.tsx"
 
 const portrait = `${import.meta.env.BASE_URL}home.jpg`
@@ -61,6 +62,15 @@ export function Hero() {
                 className="hover:text-accent"
               >
                 <LinkedInMark />
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="GitHub profile, opens in a new tab"
+                className="hover:text-accent"
+              >
+                <GitHubMark />
               </a>
               <a href={`mailto:${profile.email}`} aria-label="Email" className="hover:text-accent">
                 <Mail size={18} strokeWidth={1.5} />
