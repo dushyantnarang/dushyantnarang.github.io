@@ -30,7 +30,7 @@ export function Hero() {
             Hi, I&apos;m Dushyant!
           </h1>
           <p className="mt-6 max-w-3xl font-serif text-2xl leading-snug text-ink italic md:text-3xl">
-            I&apos;m a product manager building conversational AI and workflow products for healthcare practice growth.
+            I&apos;m a product manager building conversational AI and workflow products for healthcare and legal practices.
           </p>
         </Reveal>
         <div className="mt-16 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">

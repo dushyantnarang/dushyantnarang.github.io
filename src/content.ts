@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/dushyantnarang",
   githubLabel: "github.com/dushyantnarang",
   headline:
-    "Product manager shipping conversational AI, in-product copilots, and workflow automation for healthcare practice growth.",
+    "Product manager shipping conversational AI, Ask Mya, and workflow automation for healthcare and legal practices.",
 }
 
 export const navItems = [
@@ -18,7 +18,7 @@ export const navItems = [
 ] as const
 
 export const aboutParagraphs = [
-  "I build the AI layer at MyAdvice for healthcare and legal practices. A website assistant answers from each practice's own knowledge. An in-product copilot lets a client ask, look up their account, and raise a support issue. Workflow automation follows up on leads and reviews without a person in the loop.",
+  "I build the AI layer at MyAdvice for healthcare and legal practices. Mya Chat answers visitors from each practice's own knowledge. Ask Mya lets a client ask about their own account, act on leads and reviews, and raise a support issue in the same conversation. Workflow automation follows up on leads and reviews without a person in the loop.",
   "Before that, at Pluralsight, I worked on how curriculum teams turn research into course plans, and I defined PS Buddy, a generative AI assistant that sits with a learner inside a lab.",
   "Before that, at ElectricPe, I owned the consumer charging app and the operator app. The job was discovery with drivers and charge-point operators, and a subscription that gave the service a reason to stay.",
   "I started in product at Embibe, an AI learning platform, on the knowledge graph and the content system academicians used to build what students studied.",
