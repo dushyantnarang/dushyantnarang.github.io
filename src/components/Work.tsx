@@ -71,6 +71,11 @@ function CaseStudyBlock({ study, flip }: { study: CaseStudy; flip: boolean }) {
             ))}
           </dl>
         ) : null}
+        {study.id === "mya-chat" ? (
+          <a href="/work/mya-chat" className="mt-8 inline-flex text-sm text-accent transition hover:text-ink">
+            How Mya Chat works
+          </a>
+        ) : null}
         {study.points ? (
           <ul className="mt-8 space-y-3 border-t border-line pt-6">
             {study.points.map((point) => (

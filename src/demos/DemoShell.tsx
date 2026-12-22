@@ -5,11 +5,13 @@ export function DemoShell({
   status,
   children,
   shellRef,
+  variant = "stage",
 }: {
   label: string
   status: string
   children: ReactNode
   shellRef: RefObject<HTMLDivElement | null>
+  variant?: "stage" | "site"
 }) {
   return (
     <div
@@ -24,7 +26,15 @@ export function DemoShell({
         </div>
         <span className="text-[11px] text-mute">{status}</span>
       </div>
-      <div className="min-h-[360px] rounded-2xl border border-stage-line bg-stage p-4">{children}</div>
+      <div
+        className={
+          variant === "site"
+            ? "overflow-hidden rounded-2xl border border-line"
+            : "min-h-[360px] rounded-2xl border border-stage-line bg-stage p-4"
+        }
+      >
+        {children}
+      </div>
     </div>
   )
 }
